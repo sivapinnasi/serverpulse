@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://serverpulse.dev/schemas/metric-schema.json",
+  "title": "ServerPulse Metric",
+  "description": "Standard metric contract shared across Python and Node.js implementations.",
+  "type": "object",
+  "required": ["name", "value", "unit", "source", "timestamp", "available"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Canonical metric identifier (e.g. cpu_usage, memory_used_bytes)."
+    },
+    "value": {
+      "type": ["number", "string", "boolean", "null"],
+      "description": "Measured value, or null if unavailable."
+    },
+    "unit": {
+      "type": "string",
+      "description": "Explicit unit (e.g. percent, bytes, seconds, count, none)."
+    },
+    "source": {
+      "type": "string",
+      "description": "Collection source (e.g. operating_system, procfs, docker, pm2)."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 timestamp."
+    },
+    "available": {
+      "type": "boolean",
+      "description": "Whether the metric was successfully collected."
+    },
+    "reason": {
+      "type": ["string", "null"],
+      "description": "Explanation when available is false."
+    }
+  },
+  "additionalProperties": true
+}

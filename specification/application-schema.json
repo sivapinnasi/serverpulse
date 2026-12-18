@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://serverpulse.dev/schemas/application-schema.json",
+  "title": "ServerPulse Application",
+  "description": "Standard discovered application contract.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "runtime",
+    "pid",
+    "status",
+    "detected_by",
+    "confidence"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "runtime": {
+      "type": "string",
+      "enum": ["node", "python", "java", "php", "go", "ruby", "dotnet", "rust", "generic", "unknown"]
+    },
+    "runtime_version": { "type": ["string", "null"] },
+    "pid": { "type": "integer", "minimum": 0 },
+    "ppid": { "type": ["integer", "null"] },
+    "status": { "type": "string" },
+    "cpu_percent": { "type": ["number", "null"] },
+    "memory_rss_bytes": { "type": ["integer", "null"] },
+    "uptime_seconds": { "type": ["number", "null"] },
+    "ports": {
+      "type": "array",
+      "items": { "type": "integer" }
+    },
+    "detected_by": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    }
+  },
+  "additionalProperties": true
+}

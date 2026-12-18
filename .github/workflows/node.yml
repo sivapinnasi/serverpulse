@@ -1,0 +1,33 @@
+name: Node.js CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/node/**", "specification/**"]
+  pull_request:
+    branches: [main]
+    paths: ["packages/node/**", "specification/**"]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install dependencies
+        working-directory: packages/node
+        run: npm ci
+      - name: Typecheck and build
+        working-directory: packages/node
+        run: npm run typecheck && npm run build
+      - name: Run vitest
+        working-directory: packages/node
+        run: npm test
+      - name: Verify package tarball
+        working-directory: packages/node
+        run: npm pack --dry-run

@@ -5,7 +5,15 @@ import path from "node:path";
 import type { DatabaseSync as DatabaseSyncType } from "node:sqlite";
 
 const require = createRequire(import.meta.url);
-const { DatabaseSync } = require("node:sqlite") as typeof import("node:sqlite");
+
+function loadDatabaseSync(): (typeof import("node:sqlite"))["DatabaseSync"] {
+  try {
+    const mod = require("node:sqlite") as typeof import("node:sqlite");
+    return mod.DatabaseSync;
+  } catch {
+    throw new Error("SQLite historical storage requires Node.js 22.5+ (built-in node:sqlite)");
+  }
+}
 
 export interface SystemMetricRow {
   timestamp: string;
@@ -30,6 +38,7 @@ export class SQLiteHistoryStore {
   constructor(dbPath?: string) {
     this.dbPath = dbPath ?? defaultDbPath();
     fs.mkdirSync(path.dirname(this.dbPath), { recursive: true });
+    const DatabaseSync = loadDatabaseSync();
     this.db = new DatabaseSync(this.dbPath);
     this.initSchema();
   }
